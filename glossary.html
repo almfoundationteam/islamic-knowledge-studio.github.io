@@ -1,0 +1,12 @@
+---
+layout: null
+---
+{
+  {% for item in site.glossary %}
+  "{{ item.slug | downcase }}": {
+    "title": {{ item.title | jsonify }},
+    "summary": {{ item.summary | jsonify }},
+    "url": "{{ item.url | relative_url }}"
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+}
