@@ -2,8 +2,8 @@ title: "Al-Bayan Studio"
 tagline: "Evidence-First Islamic Knowledge Grounded in Quran & Authentic Sunnah"
 description: "A structured digital knowledge studio tracing Islamic rulings, authentic history, and roots of scholarly difference back to primary proofs."
 
-url: "https://almfoundationteam.github.io"
-baseurl: "/islamic-knowledge-studio.github.io"
+#url: "https://almfoundationteam.github.io"
+url: "/islamic-knowledge-studio.github.io"
 
 markdown: kramdown
 highlighter: rouge
