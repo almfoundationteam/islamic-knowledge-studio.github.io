@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<article class="lesson-article" data-lesson-url="{{ page.url | relative_url }}" data-lesson-title="{{ page.title | escape }}" data-track="{{ page.track_slug }}">
+  <div class="lesson-topbar no-print">
+    <span class="track-badge">{{ page.track_name }}</span>
+    <div class="lesson-tools">
+      <button type="button" id="bookmark-lesson-btn" class="btn-mini">Bookmark Lesson</button>
+      <button type="button" id="set-goal-btn" class="btn-mini">Set Study Goal</button>
+      <button type="button" onclick="window.print()" class="btn-mini">Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- Optional Goal Setup Bar -->
+  <div id="goal-setup-panel" class="goal-panel no-print" hidden>
+    <span>Target completion pace:</span>
+    <button type="button" class="goal-choice" data-days="7">7 Days</button>
+    <button type="button" class="goal-choice" data-days="15">15 Days</button>
+    <button type="button" class="goal-choice" data-days="30">30 Days</button>
+    <button type="button" id="download-ics-btn" class="btn-mini">Add Calendar Reminder (.ics)</button>
+  </div>
+
+  <header class="lesson-header">
+    <h1>{{ page.title }}</h1>
+    <div class="lesson-meta">
+      {% assign words = content | number_of_words %}
+      <span>~{{ words | divided_by: 200 | plus: 1 }} min read</span>
+      {% if page.primary_dalil %}
+      <span>• Key Proof: <strong>{{ page.primary_dalil }}</strong></span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.verdict %}
+  <section class="verdict-box">
+    <div class="verdict-label">Al-Khulasah — Direct Sunnah Conclusion</div>
+    <p>{{ page.verdict }}</p>
+  </section>
+  {% endif %}
+
+  <div class="lesson-body" id="lesson-body">
+    {{ content }}
+  </div>
+
+  <div class="lesson-complete-bar no-print">
+    <button type="button" id="mark-complete-btn" class="btn-primary">Mark Chapter Complete ✓</button>
+  </div>
+</article>
+
+<!-- Floating Resume Banner if reader left off mid-article -->
+<div id="resume-banner" class="resume-banner no-print" hidden>
+  <span id="resume-text">Continue where you left off</span>
+  <button type="button" id="resume-jump-btn" class="btn-mini">Resume →</button>
+  <button type="button" id="resume-dismiss-btn" aria-label="Dismiss">&times;</button>
+</div>
