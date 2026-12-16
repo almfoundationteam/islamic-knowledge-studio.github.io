@@ -1,0 +1,62 @@
+title: "Al-Bayan Studio"
+tagline: "Evidence-First Islamic Knowledge Grounded in Quran & Authentic Sunnah"
+description: "A structured digital knowledge studio tracing Islamic rulings, authentic history, and roots of scholarly difference back to primary proofs."
+
+url: "https://almfoundationteam.github.io"
+baseurl: "/islamic-knowledge-studio.github.io"
+
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+collections:
+  sunnah:
+    output: true
+    permalink: /sunnah/:name/
+  history:
+    output: true
+    permalink: /history/:name/
+  ikhtilaf:
+    output: true
+    permalink: /ikhtilaf/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+  glossary:
+    output: true
+    permalink: /glossary/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "sunnah"
+    values:
+      layout: "lesson"
+      track_name: "Sunnah & Ibadah"
+      track_slug: "sunnah"
+  - scope:
+      path: ""
+      type: "history"
+    values:
+      layout: "lesson"
+      track_name: "Authentic History"
+      track_slug: "history"
+  - scope:
+      path: ""
+      type: "ikhtilaf"
+    values:
+      layout: "lesson"
+      track_name: "Roots of Ikhtilaf"
+      track_slug: "ikhtilaf"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "lesson"
+      track_name: "Deep-Dive Projects"
+      track_slug: "projects"
+  - scope:
+      path: ""
+      type: "glossary"
+    values:
+      layout: "glossary-item"
