@@ -1,0 +1,19 @@
+---
+layout: default
+title: "Concept Wiki"
+permalink: /glossary/
+---
+<section class="hero-section">
+  <h1>Islamic Sciences Concept Wiki</h1>
+  <p class="hero-sub">Plain-English guides to Hadith terminology, Usul principles, and scholarly methodology.</p>
+</section>
+
+<div class="tracks-grid">
+  {% assign terms = site.glossary | sort: "title" %}
+  {% for term in terms %}
+  <a href="{{ term.url | relative_url }}" class="track-card glossary-card">
+    <h3>{{ term.title }}</h3>
+    <p class="muted-small">{{ term.summary }}</p>
+  </a>
+  {% endfor %}
+</div>
