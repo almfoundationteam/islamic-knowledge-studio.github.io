@@ -4,6 +4,7 @@ description: "A structured digital knowledge studio tracing Islamic rulings, aut
 
 #url: "https://almfoundationteam.github.io"
 url: "/islamic-knowledge-studio.github.io"
+baseurl: ""
 
 markdown: kramdown
 highlighter: rouge
