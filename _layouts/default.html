@@ -1,1 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.verdict | default: site.description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+  <script>
+    window.STUDIO_CONFIG = {
+      baseUrl: "{{ site.baseurl }}",
+      totalLessons: {{ site.sunnah.size | plus: site.history.size | plus: site.ikhtilaf.size | plus: site.projects.size }}
+    };
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar"></div>
 
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="{{ '/' | relative_url }}" class="brand">
+        <span class="brand-mark">◈</span> {{ site.title }}
+      </a>
+      <nav class="main-nav">
+        <a href="{{ '/' | relative_url }}">Tracks</a>
+        <a href="{{ '/glossary/' | relative_url }}">Concept Wiki</a>
+        <a href="{{ '/about/' | relative_url }}">Methodology</a>
+        <button type="button" id="open-drawer-btn" class="nav-pill">My Study</button>
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p><strong>{{ site.title }}</strong> — Grounded in the Quran &amp; Authentic Sunnah. Free &amp; Open Knowledge.</p>
+      <p class="muted-small">Built as Sadaqah Jariyah. For personal legal rulings (fatwa), consult a qualified scholar.</p>
+    </div>
+  </footer>
+
+  {% include study-drawer.html %}
+  <script src="{{ '/assets/js/studio.js' | relative_url }}" defer></script>
+</body>
+</html>
