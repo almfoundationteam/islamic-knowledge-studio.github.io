@@ -1,0 +1,17 @@
+---
+layout: null
+---
+[
+  {% assign all_docs = site.sunnah | concat: site.history | concat: site.ikhtilaf | concat: site.projects %}
+  {% for doc in all_docs %}
+  {
+    "title": {{ doc.title | jsonify }},
+    "track": {{ doc.track_name | jsonify }},
+    "track_slug": {{ doc.track_slug | jsonify }},
+    "verdict": {{ doc.verdict | jsonify }},
+    "primary_dalil": {{ doc.primary_dalil | jsonify }},
+    "url": "{{ doc.url | relative_url }}",
+    "content": {{ doc.content | strip_html | normalize_whitespace | truncatewords: 350 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
