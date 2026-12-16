@@ -1,0 +1,27 @@
+<div class="dalil-box" data-dalil-id="{{ include.source | slugify }}">
+  <div class="dalil-header">
+    <span class="dalil-badge">Primary Evidence (Dalil)</span>
+    <div class="dalil-actions">
+      <button type="button" class="btn-mini copy-dalil-btn" title="Copy Arabic, translation & reference">Copy Proof</button>
+      <button type="button" class="btn-mini bookmark-dalil-btn" data-title="{{ include.source | escape }}" title="Save proof to Study Drawer">Bookmark</button>
+    </div>
+  </div>
+
+  {% if include.arabic %}
+  <p class="arabic-text" lang="ar" dir="rtl">{{ include.arabic }}</p>
+  {% endif %}
+
+  <p class="dalil-translation">"{{ include.translation }}"</p>
+
+  <div class="dalil-footer">
+    <div class="dalil-meta">
+      <strong>Source:</strong> <span class="dalil-source">{{ include.source }}</span>
+      {% if include.grading %}
+      <span class="grading-pill">{{ include.grading }}</span>
+      {% endif %}
+    </div>
+    {% if include.url %}
+    <a href="{{ include.url }}" target="_blank" rel="noopener noreferrer" class="verify-link">Verify Source ↗</a>
+    {% endif %}
+  </div>
+</div>
