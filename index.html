@@ -1,0 +1,49 @@
+---
+layout: default
+title: "Home"
+---
+<section class="hero-section">
+  <h1>Understand Islam Through Direct Proof</h1>
+  <p class="hero-sub">Trace rulings, authentic history, and scholarly differences back to the Quran and Sahih Sunnah—clearly, calmly, and without sectarian noise.</p>
+
+  <div class="search-wrapper">
+    <input type="search" id="studio-search-input" placeholder="Search rulings, Hadith numbers (e.g. 735), or topics..." autocomplete="off" />
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+</section>
+
+<section class="tracks-grid">
+  {% assign tracks = "sunnah:Sunnah & Ibadah:Step-by-step worship based strictly on Quran & authentic Sunnah|history:Authentic History:Source-verified Seerah and Islamic civilization without fabricated tales|ikhtilaf:Roots of Ikhtilaf:Historical and textual reasons behind scholarly disagreements|projects:Deep-Dive Projects:Multi-part thematic studies and investigative series" | split: "|" %}
+
+  {% for t in tracks %}
+    {% assign parts = t | split: ":" %}
+    {% assign slug = parts[0] %}
+    {% assign name = parts[1] %}
+    {% assign desc = parts[2] %}
+    {% assign items = site[slug] | sort: "order" %}
+
+    <div class="track-card" data-track-slug="{{ slug }}" data-track-total="{{ items.size }}">
+      <div class="track-card-top">
+        <div>
+          <h2>{{ name }}</h2>
+          <p class="muted-small">{{ desc }}</p>
+        </div>
+        <svg class="progress-ring track-ring" width="44" height="44" viewBox="0 0 44 44" title="Track completion progress">
+          <circle class="ring-bg" cx="22" cy="22" r="18" />
+          <circle class="ring-fill" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1" />
+        </svg>
+      </div>
+
+      <ul class="track-lesson-list">
+        {% for lesson in items %}
+        <li>
+          <a href="{{ lesson.url | relative_url }}" data-lesson-link="{{ lesson.url | relative_url }}">
+            <span class="lesson-status-dot"></span>
+            <span>{{ lesson.title }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</section>
