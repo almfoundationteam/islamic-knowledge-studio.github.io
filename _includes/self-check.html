@@ -1,0 +1,10 @@
+<div class="self-check-card">
+  <h3>Quick Self-Check</h3>
+  <p class="sc-question">{{ include.question }}</p>
+  <div class="sc-options" data-answer="{{ include.answer }}">
+    <button type="button" class="sc-opt" data-idx="1">{{ include.opt1 }}</button>
+    <button type="button" class="sc-opt" data-idx="2">{{ include.opt2 }}</button>
+    <button type="button" class="sc-opt" data-idx="3">{{ include.opt3 }}</button>
+  </div>
+  <p class="sc-feedback" hidden>{{ include.explanation }}</p>
+</div>
