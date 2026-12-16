@@ -1,0 +1,49 @@
+<aside id="study-drawer" class="study-drawer" aria-hidden="true">
+  <div class="drawer-header">
+    <h3>My Study Progress</h3>
+    <button type="button" id="close-drawer-btn" aria-label="Close drawer">&times;</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="overall-ring-box">
+      <svg class="progress-ring" width="64" height="64" viewBox="0 0 64 64">
+        <circle class="ring-bg" cx="32" cy="32" r="26" />
+        <circle id="overall-ring-fill" class="ring-fill" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+      </svg>
+      <div>
+        <strong id="overall-progress-label">0 of 0 Modules Completed</strong>
+        <p class="muted-small">Saved privately on this device</p>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Active Study Goals</h4>
+      <div id="goals-list" class="drawer-list"><p class="muted-small">No active study goal set yet.</p></div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Saved Bookmarks</h4>
+      <div id="bookmarks-list" class="drawer-list"><p class="muted-small">Tap "Bookmark" on any lesson or Dalil box to save it here.</p></div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Backup & Restore Progress</h4>
+      <p class="muted-small">Transfer your progress to another phone or browser without an account.</p>
+      <div class="backup-actions">
+        <button type="button" id="export-progress-btn" class="btn-secondary">Export Backup (.json)</button>
+        <label class="btn-secondary file-label">
+          Import Backup
+          <input type="file" id="import-progress-input" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+</aside>
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+<!-- Wikipedia-Style Glossary Preview Card -->
+<div id="glossary-popover" class="glossary-popover" role="tooltip" hidden>
+  <strong id="gp-title"></strong>
+  <p id="gp-summary"></p>
+  <a id="gp-link" href="#">Read Full Concept Guide →</a>
+</div>
